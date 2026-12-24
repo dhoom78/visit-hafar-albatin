@@ -1,40 +1,32 @@
 # Visit Hafar Al-Batin · دليل حفر الباطن
 
-**Built for Android and iPhone** · Arabic & English
+**Android & iOS** · **Arabic & English** · **Flutter, Firebase, React and TypeScript**
 
-دليل حفر الباطن تطبيق يعمل على أندرويد وآيفون. اكتشف مطاعم المدينة ومقاهيها ومعالمها، واحفظ أماكنك المفضلة مع ملاحظاتك، وافتح وجهتك مباشرة في خرائط Google.
+Visit Hafar Al-Batin helps residents and visitors find places in Hafar Al-Batin, Saudi Arabia. They can compare ratings and review counts, save a shortlist, and open a destination in Google Maps.
 
-## Explore the city
+دليل حفر الباطن يجمع المطاعم والمقاهي والفنادق وأماكن الترفيه والمعالم التراثية في تطبيق واحد. تقدر تتصفح الأماكن بدون حساب، وتقارن التقييمات، وتفتح الوجهة في خرائط Google. وإذا سجّلت دخولك، تقدر تحفظ أماكنك المفضلة وتضيف ملاحظة لكل مكان.
 
-Visit Hafar Al-Batin helps residents and visitors decide where to go in Hafar Al-Batin, Saudi Arabia. Find a café, save it with a note about why you want to visit, then open directions in Google Maps when you're ready to go.
+## A tour of the app
 
-| Feature | In the mobile app |
+| Welcome | Explore | Compare places |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/welcome.jpg" width="245" alt="City introduction and Start Exploring button"> | <img src="docs/screenshots/explore.jpg" width="245" alt="Five categories with place counts"> | <img src="docs/screenshots/restaurants.jpg" width="245" alt="Restaurant ratings, addresses and Google Maps buttons"> |
+
+The Explore screen shows **1,220 listings across five categories** in this snapshot. A visitor looking for dinner can browse 515 restaurants, switch between recommendations, highest ratings and most reviews, then open a route from the restaurant card.
+
+| Search | Favorites | Account & preferences |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/search.jpg" width="245" alt="Search field, category shortcuts and recent searches"> | <img src="docs/screenshots/favorites.jpg" width="245" alt="Sign-in prompt for personal favorites"> | <img src="docs/screenshots/settings.jpg" width="245" alt="Account options, dark mode and language selection"> |
+
+Search offers category shortcuts and recent queries. Signed-in users can save a place with a note to remember why they chose it. The interface supports light and dark themes and switches reading direction between Arabic and English.
+
+## How the guide stays up to date
+
+Editors use a [React dashboard](admin/src/) to preview Google Places results, review details and publish selected listings. A [scheduled function](functions/src/sync/scheduled.ts) refreshes the catalog weekly. The [import mapper](functions/src/importer/placeMapper.ts) preserves manual edits so an update can refresh ratings without overwriting an editor’s correction to an Arabic name.
+
+| Component | Responsibility |
 | --- | --- |
-| Explore | Browse restaurants, cafés, hotels, heritage sites and entertainment venues. |
-| Search | Look up a place by name and return to recent searches. |
-| Favorites | Save places to your account and add a personal note to each one. |
-| Preferences | Switch between Arabic and English with right-to-left and left-to-right layouts, or turn on dark mode. |
-
-## Behind the app
-
-The **Flutter** app runs on Android and iOS. Editors use a **React and TypeScript** dashboard to review Google Places results, correct details and publish listings. **Firebase** handles authentication, data storage and scheduled updates.
-
-```mermaid
-flowchart LR
-    P[Google Places] --> F[Cloud Functions]
-    D[React dashboard] -->|Preview and approve| F
-    F -->|Sync listings| S[(Cloud Firestore)]
-    D -->|Edit details| S
-    S -->|Places and categories| A[Flutter guide]
-    A -->|Personal favorites| S
-```
-
-- **Editorial control** — The [import mapper](functions/src/importer/placeMapper.ts) preserves manually edited fields during synchronization. The [scheduled job](functions/src/sync/scheduled.ts) runs on Sundays at 03:00 Riyadh time.
-- **Favorites** — The [place model](lib/models/place.dart) recognizes both Firestore document IDs and Google place IDs so an imported listing can still match an earlier favorite.
-- **Access control** — [Firestore rules](firestore.rules) allow public reads of the catalog, restrict edits to active admins and keep favorite collections private to their owners.
-
-## Source code
-
-[Flutter app](lib/) · [Admin dashboard](admin/) · [Cloud Functions](functions/) · [Tests](test/)
-
-For contributors, the [development guide](docs/development.md) covers local configuration, builds and tests.
+| [Flutter mobile app](lib/) | Displays the bilingual catalog, handles search and opens Google Maps. |
+| [Firebase Authentication and Firestore](firestore.rules) | Allow public browsing, restrict catalog edits to active admins and keep favorites private to each account. |
+| [TypeScript Cloud Functions](functions/src/) | Import listings, serve place photos and synchronize data from Google Places. |
+| [Flutter tests](test/) | Check localization fallbacks, favorite identifiers, map links and the missing-configuration screen. |
