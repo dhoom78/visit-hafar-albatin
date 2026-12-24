@@ -1,0 +1,32 @@
+{
+  "name": "visit-hafar-albatin-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-router-dom": "^7.10.1",
+    "vite": "^7.3.0",
+    "@firebase/app": "0.14.11",
+    "@firebase/auth": "1.13.0",
+    "@firebase/firestore": "4.14.0",
+    "@firebase/functions": "0.13.3",
+    "@firebase/storage": "0.14.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.1",
+    "typescript-eslint": "^8.50.0",
+    "typescript": "^5.9.3"
+  }
+}
