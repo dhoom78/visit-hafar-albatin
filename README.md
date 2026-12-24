@@ -1,10 +1,23 @@
 # Visit Hafar Al-Batin · دليل حفر الباطن
 
-A bilingual city guide for Hafar Al-Batin, Saudi Arabia. Visitors can search for a place in Arabic or English, save it with a personal note, and open directions in Google Maps. A separate dashboard lets editors review listings before adding them to the guide.
+**Available for download on Android and iPhone** · Arabic & English
 
-**Flutter · Dart · React · TypeScript · Firebase · Google Places**
+دليل حفر الباطن تطبيق متاح للتحميل على أندرويد وآيفون. اكتشف مطاعم المدينة ومقاهيها ومعالمها، واحفظ أماكنك المفضلة مع ملاحظاتك، وافتح وجهتك مباشرة في خرائط Google.
 
-## How a listing reaches the app
+## Explore the city
+
+Visit Hafar Al-Batin helps residents and visitors decide where to go in Hafar Al-Batin, Saudi Arabia. Find a café, save it with a note about why you want to visit, then open directions in Google Maps when you're ready to go.
+
+| Feature | In the mobile app |
+| --- | --- |
+| Explore | Browse restaurants, cafés, hotels, heritage sites and entertainment venues. |
+| Search | Look up a place by name and return to recent searches. |
+| Favorites | Save places to your account and add a personal note to each one. |
+| Preferences | Switch between Arabic and English with right-to-left and left-to-right layouts, or turn on dark mode. |
+
+## Behind the app
+
+The **Flutter** app runs on Android and iOS. Editors use a **React and TypeScript** dashboard to review Google Places results, correct details and publish listings. **Firebase** handles authentication, data storage and scheduled updates.
 
 ```mermaid
 flowchart LR
@@ -16,43 +29,12 @@ flowchart LR
     A -->|Personal favorites| S
 ```
 
-- **Discovery** — Browse restaurants, cafés, hotels, heritage sites and entertainment venues. Switching languages also changes the reading direction.
 - **Editorial control** — The [import mapper](functions/src/importer/placeMapper.ts) preserves manually edited fields during synchronization. The [scheduled job](functions/src/sync/scheduled.ts) runs on Sundays at 03:00 Riyadh time.
 - **Favorites** — The [place model](lib/models/place.dart) recognizes both Firestore document IDs and Google place IDs so an imported listing can still match an earlier favorite.
 - **Access control** — [Firestore rules](firestore.rules) allow public reads of the catalog, restrict edits to active admins and keep favorite collections private to their owners.
 
-## Run the guide
+## Source code
 
-Use Flutter 3.41.6 with a Firebase project of your own. Enable Firestore and Email/Password authentication, then register a web app.
+[Flutter app](lib/) · [Admin dashboard](admin/) · [Cloud Functions](functions/) · [Tests](test/)
 
-```sh
-git clone https://github.com/dhoom78/visit-hafar-albatin.git
-cd visit-hafar-albatin
-flutter pub get
-cp firebase.web.example.json firebase.web.json
-```
-
-Fill in `firebase.web.json` with the web app configuration and run
-
-```sh
-flutter run -d chrome --dart-define-from-file=firebase.web.json
-```
-
-For Android, add `android/app/google-services.json`. For iOS, add `ios/Runner/GoogleService-Info.plist` and select your signing team in Xcode. Register the matching application IDs in Firebase.
-
-## Manage content
-
-1. Apply the included Firestore rules and indexes to your project with the Firebase CLI. Create a user in Authentication and add an `admins/{uid}` document with `role: "admin"` and `isActive: true`.
-2. Run `cd admin && npm ci && cp .env.example .env`. Fill in the Firebase web settings, then run `npm run dev`. Configure Firebase Storage and its access rules if using image uploads.
-3. To enable imports, install dependencies with `npm ci` in [functions](functions/). Set `GOOGLE_PLACES_API_KEY` using Firebase Secret Manager and deploy the functions to your project. The dashboard uses `me-central1` by default. Review API quotas and billing before enabling scheduled imports.
-
-A new project starts with an empty catalog. Add a place in the dashboard or preview a Google Places search and save the selected results. Keep private credentials out of client configuration.
-
-## Verify changes
-
-```sh
-flutter analyze
-flutter test
-(cd admin && npm ci && npm run lint && npm run build)
-(cd functions && npm ci && npm run lint && npm run build)
-```
+For contributors, the [development guide](docs/development.md) covers local configuration, builds and tests.
