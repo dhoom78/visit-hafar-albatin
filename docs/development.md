@@ -1,6 +1,6 @@
 # Local development
 
-These instructions are for developers running a separate instance from source. The Android and iPhone apps already connect to the live catalog.
+These instructions are for developers running a separate instance from source.
 
 ## Flutter setup
 
